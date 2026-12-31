@@ -8,7 +8,7 @@ app.setPath('userData', path.join(app.getPath('temp'), 'isla-medir-' + process.p
 app.on('browser-window-created', (e, v) => {
   v.loadFile = () => v.loadURL(pathToFileURL(path.join(carpeta, 'index.html')).href)
 })
-require(path.join(carpeta, 'main.js'))
+try { require(path.join(carpeta, 'main.js')) } catch (e) { console.error(e); process.exit(1) }
 
 // carátula de 900 x 900 con ruido, como las de verdad
 const lado = 900

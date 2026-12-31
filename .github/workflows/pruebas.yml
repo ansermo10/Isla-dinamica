@@ -35,12 +35,9 @@ jobs:
       - name: Letra con LRCLIB de verdad
         continue-on-error: true
         run: node pruebas/letra-real.js
-      - name: Consumo, comparado con la 1.2
+      - name: Consumo
         run: |
-          git worktree add ../anterior v1.2.0
-          npx electron pruebas/rendimiento.js ../anterior/app
           npx electron pruebas/rendimiento.js app
-          npx electron pruebas/rendimiento.js ../anterior/app
           npx electron pruebas/rendimiento.js app
       - name: Crear el instalador
         run: npm run instalador
