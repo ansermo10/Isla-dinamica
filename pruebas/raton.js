@@ -230,9 +230,15 @@ app.whenReady().then(async () => {
   try {
     execFileSync('powershell.exe', ['-NoProfile', '-Command', '(New-Object -ComObject Shell.Application).MinimizeAll(); Start-Sleep 1'])
     // recién arrancada en una máquina lenta aún está cargando: se empieza cuando ya nota el ratón
+    const destino = await punto('#isla')
     const arranque = Date.now()
-    await ir(await punto('#isla'))
-    while (!await j('raton') && Date.now() - arranque < 15000) await espera(50)
+    while (!await j('raton') && Date.now() - arranque < 15000) {
+      await orden(`ir ${destino.x} ${destino.y}`)
+      await espera(40)
+      await orden(`ir ${destino.x + 2} ${destino.y}`)
+      await espera(40)
+    }
+    donde = { x: destino.x + 2, y: destino.y }
     console.log('nota el ratón en', Date.now() - arranque, 'ms')
     if (!await j('raton')) errores.push('la isla no nota el ratón')
     await espera(1000)
